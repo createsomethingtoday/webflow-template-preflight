@@ -23,6 +23,19 @@ VOID = set('area base br col embed hr img input link meta param source track wbr
 EXCLUDED = {'head','script','style','noscript','template','svg'}
 BLOCK = set('address article aside blockquote div footer h1 h2 h3 h4 h5 h6 header li main nav p section td button label'.split())
 
+def is_lenis_script(src):
+    """Recognize Lenis package artifacts, never a whole CDN or arbitrary filename."""
+    u=urlsplit(src)
+    if u.scheme not in ('http','https','') or u.username or u.password:
+        return False
+    if u.hostname=='unpkg.com':
+        path=u.path
+    elif u.hostname=='cdn.jsdelivr.net' and u.path.startswith('/npm/'):
+        path=u.path[4:]
+    else:
+        return False
+    return bool(re.fullmatch(r'/(?:lenis|@studio-freight/lenis)(?:@[A-Za-z0-9._~^+-]+)?/dist/lenis(?:\.min)?\.js',path))
+
 def norm(s): return ' '.join(s.split())
 
 @dataclass(eq=False)
@@ -301,7 +314,7 @@ class Scanner:
             if a.attrs.get('href') in ('','#') and not any(k in a.attrs for k in ('role','data-w-tab')):out('WARN','links/empty',f'Empty link: {norm(a.text())[:80]}; verify whether it is an interaction trigger.')
         for s in doc.nodes('script'):
             src=s.attrs.get('src','');host=urlsplit(src).hostname or ''
-            if src and not (host.endswith('.website-files.com') or host in ('ajax.googleapis.com','ajax.aspnetcdn.com','code.jquery.com')):self.scripts.add(src)
+            if src and not (is_lenis_script(src) or host.endswith('.website-files.com') or host in ('ajax.googleapis.com','ajax.aspnetcdn.com','code.jquery.com')):self.scripts.add(src)
             if re.search(r'gsap\.(?:to|from|timeline|registerPlugin)',s.text(False)) or src and re.search('gsap|greensock',src,re.I) and not host.endswith('.website-files.com'):self.gsap=True
         if any('hreflang' in n.attrs or 'w-locales-list' in n.attrs.get('class','').split() or 'data-wf-locale' in n.attrs for n in doc.nodes()):out('WARN','localization','Localization markers found; verify localization is disabled in site settings (markers alone may exist on a single locale).')
         if urlsplit(url).path.rstrip('/')=='/licenses':self.licenses(doc,out)
@@ -363,7 +376,7 @@ class Scanner:
         if len(self.seps)>1:self.emit('FAIL','seo/separators',json.dumps(self.seps,ensure_ascii=False))
         if not self.name:self.emit('MANUAL','seo/name','Could not infer template name from valid homepage title; rerun with --template-name matching the listing.')
         else:self.emit('MANUAL','seo/identity',f'Confirm listing name/description and visible logo wordmark exactly match {self.name!r}; image pixels are not inferred from URLs or alt text.')
-        for src in sorted(self.scripts):self.emit('WARN','scripts/external',f'{src}: verify custom-code allowance; GSAP requires instructions, other exceptions are font smoothing, utility noindex and documented SVG.')
+        for src in sorted(self.scripts):self.emit('WARN','scripts/external',f'{src}: verify custom-code allowance; GSAP requires instructions, other exceptions are Lenis smooth scrolling, font smoothing, utility noindex and documented SVG.')
         if self.gsap:
             ins=self.pages.get(urljoin(self.base,'instructions'))
             if not ins:self.emit('FAIL','scripts/gsap','Custom GSAP detected; /instructions missing from checked pages.')

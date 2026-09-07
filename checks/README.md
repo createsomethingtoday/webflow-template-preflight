@@ -25,3 +25,5 @@ Evidence boundaries:
 Criteria reference verified 2026-09-07: https://webflow.com/templates/submission-guidelines. Keep raw reports when criteria or published pages change; a live site's findings are not a scanner test failure.
 
 Image-dimension failures are aggregated once per affected page, with counts and up to three examples. JSON findings retain every affected image under `items` and the total under `affected_count`. Failure totals count findings, not individual images.
+
+Lenis smooth scrolling is an allowed custom-code exception. The scanner recognizes `lenis` and legacy `@studio-freight/lenis` distribution scripts on unpkg and jsDelivr npm URLs. Other hosts or bundled copies still need manual source verification; a filename containing “lenis” does not exempt unrelated code. Package URL formats follow the [Lenis installation documentation](https://github.com/darkroomengineering/lenis#installation).

@@ -37,6 +37,7 @@ Allowed — everything else is a **BLOCKER**:
 2. Font smoothing CSS in project settings
 3. `noindex` meta on required utility pages
 4. Inline SVG embeds → requires an Instructions page documenting usage
+5. Lenis smooth scrolling, including its initialization code
 
 Distinguish: GSAP via Webflow's **native Interactions** (no custom `<script>` needed; assets served from `cdn.prod.website-files.com/gsap/...` on publish) is *not* custom code and triggers no Instructions requirement.
 

@@ -133,6 +133,7 @@ Custom code (site settings, embeds, page settings) is **not allowed**, with exac
 2. Font smoothing in project settings: `-webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;`
 3. `<meta name="robots" content="noindex">` on required utility pages (Licenses, Changelog, Style Guide, Instructions when required)
 4. Inline SVG code — requires an Instructions page explaining how to use it
+5. Lenis smooth scrolling, including its initialization code
 
 Site settings:
 

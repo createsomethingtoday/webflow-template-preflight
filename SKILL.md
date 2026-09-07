@@ -49,7 +49,7 @@ Follow `checks/designer-mcp-checks.md`. If the Webflow MCP exposes a guide/disco
 The build-time pass covers, in priority order:
 
 1. **Required pages exist at exact slugs** — `/style-guide`, `/licenses` (plural!), `/changelog`, `/instructions` (required if the template uses advanced/hidden components, SVG embeds, or GSAP custom code). Page names in Title Case, slugs matching names.
-2. **Custom code audit** — enumerate site-level, page-level, and embed custom code. Only four things are allowed: GSAP custom code (with Instructions documentation), font smoothing CSS, `noindex` meta on utility pages, and documented inline SVG. Everything else is a rejection.
+2. **Custom code audit** — enumerate site-level, page-level, and embed custom code. Allowed exceptions are GSAP custom code (with Instructions documentation), Lenis smooth scrolling (including initialization), font smoothing CSS, `noindex` meta on utility pages, and documented inline SVG. Everything else is a rejection.
 3. **Class and style discipline** — one consistent naming convention (or a declared framework like Client-First, Mast, Knockout), descriptive names, no auto-generated `Div Block 45` names, combo classes ≤ 3–4 levels, unused styles cleaned up.
 4. **Tag-level base styles** — H1–H6, paragraphs, both list types, blockquotes, figures, figure captions, and links styled at the tag selector level (verifiable on the Style Guide page).
 5. **Variables** — colors, typography, spacing (and brand specifics like radius/shadows) defined as Variables; Title Case names; organized groups; ordered ramps; Variable Modes for responsive values.

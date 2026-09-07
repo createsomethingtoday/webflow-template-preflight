@@ -154,4 +154,20 @@ class Tests(unittest.TestCase):
         self.assertIn('300 of 300 images',text)
         self.assertEqual(code,1,text)
 
+    def test_lenis_cdn_scripts_are_allowed(self):
+        urls=['https://unpkg.com/lenis@1.3.26/dist/lenis.min.js',
+              'https://cdn.jsdelivr.net/npm/lenis@1.3.26/dist/lenis.js',
+              'https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js',
+              '//unpkg.com/lenis@latest/dist/lenis.min.js?cache=1']
+        self.routes['/']=page('/',head=''.join(f'<script src="{url}"></script>' for url in urls))
+        text,code=self.scan();self.assertNotIn('scripts/external',text);self.assertEqual(code,0,text)
+    def test_lenis_does_not_allow_other_scripts(self):
+        urls=['https://unpkg.com/other/dist/other.js',
+              'https://cdn.jsdelivr.net/npm/lenis-impostor/dist/lenis.min.js',
+              'https://unpkg.com.example.invalid/lenis/dist/lenis.min.js',
+              'https://example.invalid/lenis.min.js']
+        self.routes['/']=page('/',head=''.join(f'<script src="{url}"></script>' for url in urls))
+        text,code=self.scan()
+        for url in urls:self.assertIn('WARN   scripts/external — '+url,text)
+
 if __name__=='__main__':unittest.main()
