@@ -1,44 +1,24 @@
-# Webflow Template Preflight
+# Webflow Template Preflight (moved)
 
-A creator checklist and Claude skill for reviewing Webflow templates before submission. Includes Designer/MCP guidance, a published-site scanner, and a report template.
+This repository is archived. The skill is now maintained in the CREATE SOMETHING monorepo, with a sample task, an answer key and a measured result:
 
-## Install for Claude Code
+https://github.com/createsomethingtoday/create-something-monorepo/tree/main/skills
 
-Requires Git and Python 3.10+. The scanner uses only the Python standard library; aspell is optional.
-
-```bash
-git clone https://github.com/createsomethingtoday/webflow-template-preflight.git ~/.claude/skills/template-preflight
-```
-
-If that directory already exists, back it up first. Git clone refuses to overwrite an existing nonempty directory. Start a new Claude Code session and ask it to use the template-preflight skill to review your template. Connect the Webflow MCP for Designer checks; the published-site scanner works without MCP.
-
-## Scan a published site
+## Install the current skill (Claude Code)
 
 ```bash
-~/.claude/skills/template-preflight/checks/published-site-checks.sh https://timestate.webflow.io --json /tmp/template-preflight.json
+claude plugin marketplace add https://raw.githubusercontent.com/createsomethingtoday/create-something-monorepo/main/skills/.claude-plugin/marketplace.json
+claude plugin install webflow-templates@webflow-marketplace-skills
 ```
 
-Supply extra paths after the URL if pages are absent from links/sitemaps. Use `--template-name` for the exact listing name and `--max-pages` to increase the default 200-URL limit. Incomplete crawling fails explicitly.
+If you cloned this repository into `~/.claude/skills/template-preflight`, move that folder out of `~/.claude/skills` after you install the plugin. If you keep the two copies, the agent can use the old rules.
 
-The scanner checks titles, descriptions, utility pages, footer links, license boilerplate, image dimensions, form defaults and label associations, and copy heuristics. Image dimension failures appear once per page; JSON retains individual image details.
+For other agents, copy the `template-preflight` folder from the link above into the skills location of your agent.
 
-Exit zero means no automated failures. It does **not** mean the template is approved or all manual checks passed. Licensing completeness, computed layout, image loading relative to the fold, actual form feedback, and visual design need manual verification. Forms are never submitted by the scanner.
+## Why it moved
 
-## Files
+The copy in this repository was last updated on 2026-09-07. The Webflow template submission guidelines changed after that date. In a test on 2026-11-26, this copy reported three things as required fixes that do not block a submission now: a sitemap, the meta description length, and noindex on the Style Guide page. The results are in [evals/results/2026-11-26.md](https://github.com/createsomethingtoday/create-something-monorepo/blob/main/skills/evals/results/2026-11-26.md).
 
-- [Skill instructions](SKILL.md)
-- [Creator checklist](criteria/hard-requirements.md)
-- [Designer/MCP checks](checks/designer-mcp-checks.md)
-- [Rubric](criteria/rubric.md)
-- [Scanner usage and limits](checks/README.md)
-- [Report template](output/preflight-report.md)
+The files in this repository stay as they were, for reference. `SKILL.md` now tells the agent that this copy is out of date.
 
-## Tests
-
-```bash
-python3 -m unittest discover -s checks/tests
-```
-
-Tests run the real CLI against a local HTTP server, including negative cases and JSON receipts. GitHub Actions runs them on Python 3.10 and 3.12.
-
-This is an independent CREATE SOMETHING tool, not an official Webflow validator or an approval guarantee. Use the required Template Validator and current [Webflow submission guidelines](https://webflow.com/templates/submission-guidelines) before submitting. Reviewer-feedback priorities are qualitative, not measured rejection rates.
+This is an independent CREATE SOMETHING tool. It is not an official Webflow validator.
